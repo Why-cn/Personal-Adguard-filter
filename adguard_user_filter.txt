@@ -1,22 +1,22 @@
 ﻿! Title: Why的自用AdGuard用户过滤器规则
 ! Description: 自用Adguard用户过滤器规则，适配网页版Bilibili（可搭配ACG助手）、百度首页、必应中国版等。（百度首页已不再更新，换必应了）
-! Version: 20250427
+! Version: 20261126
 ! Homepage: https://github.com/Why-cn/Personal-Adguard-filter
 ! License: https://github.com/Why-cn/Personal-Adguard-filter?tab=License-1-ov-file
 ! 
 ! =====BiliBili 规则：bilibili.com===================================================
 ! 导航栏——左侧条目——全部清除
-bilibili.com###bili-header-container > div.bili-header > div.bili-header__bar.mini-header > ul.left-entry:first-child
-bilibili.com###biliMainHeader > div.bili-header > div.bili-header__bar > ul.left-entry:first-child
-message.bilibili.com###home_nav > div.bili-header > div.bili-header__bar > ul.left-entry:first-child
+bilibili.com##.bili-header .left-entry-main
 ! 导航栏——右侧条目——大会员
-bilibili.com###bili-header-container > div.bili-header > div.bili-header__bar.mini-header > ul.right-entry:last-child > div.vip-wrap:nth-child(2)
-bilibili.com###biliMainHeader > div.bili-header > div.bili-header__bar > ul.right-entry:last-child > div.vip-wrap:nth-child(2)
-message.bilibili.com###home_nav > div.bili-header > div.bili-header__bar.mini-header > ul.right-entry:last-child > div.vip-wrap:nth-child(2)
+bilibili.com##.bili-header .vip-entry
 ! 导航栏——右侧条目——用户头像
-bilibili.com###bili-header-container > div.bili-header > div.bili-header__bar.mini-header > ul.right-entry:last-child > li.v-popover-wrap.header-avatar-wrap:first-child
-bilibili.com###biliMainHeader > div.bili-header > div.bili-header__bar > ul.right-entry:last-child > li.v-popover-wrap.header-avatar-wrap:first-child
-message.bilibili.com###home_nav > div.bili-header > div.bili-header__bar.mini-header > ul.right-entry:last-child > li.v-popover-wrap.header-avatar-wrap:first-child
+bilibili.com##.bili-header .header-avatar-wrap
+! 导航栏——右侧条目——消息
+bilibili.com##.bili-header .message-entry
+! 导航栏——右侧条目——投稿按钮
+bilibili.com##.bili-header .right-upload-entry
+! 导航栏——右侧条目——创作中心
+bilibili.com##.bili-header .right-entry__main > .right-entry__item:nth-child(7)
 ! 动态——左栏——用户
 bilibili.com###app > div.bili-dyn-home--member:last-child > aside.left:first-child
 ! 动态——右栏——全部清除
@@ -29,10 +29,9 @@ t.bilibili.com###app > div.bili-dyn-home--member:last-child > main:nth-child(2) 
 ! 动态——中部——动态卡片
 t.bilibili.com###app > div.bili-dyn-home--member:last-child > main:nth-child(2) > section:last-child > div.bili-dyn-list:last-child > div.bili-dyn-list__items:first-child > div.bili-dyn-list__item > div.bili-dyn-item > div.bili-dyn-item__main > div.bili-dyn-item__header:nth-child(2) > div.bili-dyn-item__ornament:nth-child(3)
 ! 搜索框——BiliBili热搜
-bilibili.com###bili-header-container > div.bili-header.fixed-header > div.bili-header__bar.mini-header > div.center-search-container > div.center-search__bar.is-focus > div.search-panel:last-child > div.trending:last-child
-bilibili.com###biliMainHeader > div.bili-header > div.bili-header__bar > div.center-search-container:nth-child(2) > div.center-search__bar.is-focus > div.search-panel:last-child > div.trending:last-child
-search.bilibili.com###i_cecream > div.search-layout.clearfix > div:nth-child(2) > div.search-header:first-child > div.search-input:first-child > div.search-input-container > div.flex_center > div.search-input-wrap.flex_between:last-child > div.search-panel.search-panel-popover:last-child > div.trending:last-child
-message.bilibili.com###home_nav > div.bili-header > div.bili-header__bar.mini-header > div.center-search-container.offset-center-search:nth-child(2) > div.center-search__bar.is-focus > div.search-panel:last-child > div.trending:last-child
+bilibili.com##.bili-header .trending
+! 搜索框——默认搜索框热词（实验性，隐藏但非无效化）
+bilibili.com#$##nav-searchform .nav-search-input::placeholder { color: transparent !important; }
 ! 视频——UP主头像——发消息按钮
 bilibili.com###mirror-vdcon > div.right-container:nth-child(2) > div.right-container-inner.scroll-sticky > div.up-panel-container:first-child > div.up-info-container:first-child > div.up-info--right:last-child > div.up-info__detail:first-child > div.up-detail > div.up-detail-top:first-child > a.send-msg:last-child
 bilibili.com###mirror-vdcon > div.playlist-container--right:nth-child(2) > div.up-panel-container:first-child > div.up-info-container:first-child > div.up-info--right:last-child > div.up-info__detail:first-child > div.up-detail > div.up-detail-top:first-child > a.send-msg:last-child
@@ -42,15 +41,19 @@ bilibili.com###mirror-vdcon > div.right-container:nth-child(2) > div.right-conta
 bilibili.com###mirror-vdcon > div.playlist-container--right:nth-child(2) > div.up-panel-container:first-child > div.up-info-container:first-child > div.up-info--right:last-child > div.up-info__btn-panel:last-child > div.upinfo-btn-panel > div.default-btn.new-charge-btn.charge-btn-loaded:first-child
 ! 视频——UP主头像——头像挂件
 bilibili.com###mirror-vdcon > div.right-container:nth-child(2) > div.right-container-inner.scroll-sticky > div.up-panel-container:first-child > div.up-info-container:first-child > div.up-info--left:first-child > div.up-avatar-wrap.has-pendant > a.up-avatar > div.bili-avatar > div.bili-avatar-pendent-dom:nth-child(2)
+! 视频——标题下方——全站排名
+bilibili.com###viewbox_report > div.video-info-meta:last-child > div.video-info-detail-list.video-info-detail-content.video-info-detail-content-overflow:first-child > a.honor.item.honor-rank:first-child
 ! 视频——播放器下方工具栏——AI小助手、记笔记按钮、谁管你多少人正在看
 bilibili.com###arc_toolbar_report > div.video-toolbar-right:nth-child(2)
 bilibili.com###playlistToolbar > div.video-toolbar-right:nth-child(2)
 bilibili.com###bilibili-player > div.bpx-docker.bpx-docker-major > div.bpx-player-container.bpx-state-no-cursor > div.bpx-player-primary-area.__pakku_injected:first-child > div.bpx-player-sending-area:nth-child(2) > div.bpx-player-sending-bar > div.bpx-player-video-info:first-child > div.bpx-player-video-info-online:first-child
 bilibili.com###bilibili-player > div.bpx-docker.bpx-docker-major > div.bpx-player-container.bpx-state-no-cursor > div.bpx-player-primary-area.__pakku_injected:first-child > div.bpx-player-sending-area:nth-child(2) > div.bpx-player-sending-bar > div.bpx-player-video-info:first-child > div.bpx-player-video-info-divide:nth-child(2)
 ! 视频——播放器下方——活动卡片
-bilibili.com###mirror-vdcon > div.left-container.scroll-sticky:first-child > div.activity-m-v1
+bilibili.com###mirror-vdcon > div.left-container.scroll-sticky:first-child > div.video-resource-list:nth-child(6)
 ! 视频——播放器下方——Tag第一位
 bilibili.com###mirror-vdcon > div.left-container.scroll-sticky:first-child > div.video-tag-container:nth-child(5) > div.tag-panel > div.tag.not-btn-tag:first-child
+! 视频——评论区
+bilibili.com###commentapp
 ! 视频——侧栏——推荐视频
 bilibili.com###mirror-vdcon > div.right-container:nth-child(2) > div.right-container-inner.scroll-sticky > div.rcmd-tab:last-child > div.recommend-list-v1
 bilibili.com###mirror-vdcon > div.playlist-container--right:nth-child(2) > div.recommend-list-container:last-child
@@ -71,9 +74,6 @@ baidu.com###s_new_search_guide
 baidu.com###bottom_layer
 ! LOGO
 baidu.com###lg
-! =====游民星空 规则：gamersky.com====================================================
-gamersky.com##div.Mid:nth-child(15) > div.Mid2:last-child > div.Mid2_R:last-child
-gamersky.com##div.fixedCode:last-child
 ! =====必应中国版 规则：bing.com/?mkt=zh-CN===========================================
 ! 主页——搜索框——热点
 bing.com###sa_pn_block
