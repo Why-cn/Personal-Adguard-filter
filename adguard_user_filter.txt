@@ -61,12 +61,12 @@ bilibili.com###mirror-vdcon > div.playlist-container--right:nth-child(2) > div.r
 space.bilibili.com###app > main.space-main.route_home:last-child > div.space-home:first-child > div.aside:last-child
 space.bilibili.com###app > main.space-main.route_dynamic:last-child > div.space-dynamic:first-child > div.space-dynamic__right:last-child
 ! 空间——UP主头像——大会员标识
-space.bilibili.com###app > div.header.space-header:nth-child(2) > div.upinfo.header-upinfo:last-child > div.upinfo__main:first-child > div.upinfo-detail:last-child > div.upinfo-detail__top:first-child > div.vip:nth-child(4)
+space.bilibili.com##.space-header .vip
 ! 文章——文章下方——分享、投诉与建议
 bilibili.com###app > div.opus-detail:nth-child(4) > div.bili-opus-view:first-child > div.opus-module-bottom
 ! 尾部——全部清除
 search.bilibili.com###biliMainFooter
-! =====百度首页（不再更新，换必应了） 规则：baidu.com===================================
+! =====百度首页（不再更新，换必应了） 规则：baidu.com=================================
 ! Goofy Ahh狗皮膏药
 baidu.com###s_wrap
 baidu.com###s_new_search_guide
@@ -88,3 +88,6 @@ bing.com###id_mobile
 bing.com###ICPLicense
 bing.com###ICPFiling
 bing.com###MMAIS
+! =====Youtube 规则：youtube.com=====================================================
+! 直播间即时评论区
+youtube.com###chat-container
