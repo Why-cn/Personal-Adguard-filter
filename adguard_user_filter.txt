@@ -1,6 +1,6 @@
 ﻿! Title: Why的自用AdGuard用户过滤器规则
 ! Description: 自用Adguard用户过滤器规则，适配网页版Bilibili（可搭配ACG助手）、百度首页、必应中国版等。（百度首页已不再更新，换必应了）
-! Version: 20261127
+! Version: 20261128
 ! Homepage: https://github.com/Why-cn/Personal-Adguard-filter
 ! License: https://github.com/Why-cn/Personal-Adguard-filter?tab=License-1-ov-file
 ! 
@@ -89,5 +89,13 @@ bing.com###ICPLicense
 bing.com###ICPFiling
 bing.com###MMAIS
 ! =====Youtube 规则：youtube.com=====================================================
-! 直播间即时评论区
+! 直播——即时评论区
 youtube.com###chat-container
+! 左栏——主页和Shorts入口按钮
+youtube.com###sections > ytd-guide-section-renderer.style-scope.ytd-guide-renderer:first-child
+! 视频主首页——会员视频预览
+youtube.com###contents > ytd-item-section-renderer.style-scope.ytd-section-list-renderer:nth-child(3)
+! 视频主首页——加入频道会员相关控件
+youtube.com###page-header > yt-page-header-renderer.pageHeaderRendererHost.style-scope.ytd-tabbed-page-header > yt-page-header-view-model.ytPageHeaderViewModelHost.ytPageHeaderViewModelNoPadding > div.ytPageHeaderViewModelContent > div > div.ytPageHeaderViewModelHeadline:first-child > div.ytPageHeaderViewModelHeadlineInfo:last-child > yt-flexible-actions-view-model.ytFlexibleActionsViewModelHost.ytPageHeaderViewModelFlexibleActions.ytPageHeaderViewModelFlexibleActionsMarginTop.ytPageHeaderViewModelFlexibleActionsMarginBottom.ytFlexibleActionsViewModelInline.ytFlexibleActionsViewModelJustifyContentStart:last-child > div.ytFlexibleActionsViewModelAction:nth-child(2)
+youtube.com###contents > ytd-item-section-renderer.style-scope.ytd-section-list-renderer:first-child
+youtube.com###page-header > yt-page-header-renderer.pageHeaderRendererHost.style-scope.ytd-tabbed-page-header > yt-page-header-view-model.ytPageHeaderViewModelHost.ytPageHeaderViewModelNoPadding > div.ytPageHeaderViewModelContent > div > div.ytPageHeaderViewModelHeadline:first-child > div.ytPageHeaderViewModelHeadlineInfo:last-child > yt-attribution-view-model.ytPageHeaderViewModelAttribution.ytAttributionViewModelHost.ytAttributionViewModelMediumText:nth-child(4)
